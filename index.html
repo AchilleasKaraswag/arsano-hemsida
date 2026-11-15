@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arsano</title>
+<meta name="description" content="Arsano – system för försvar och utbildning. Enkelt byggt, hårt prövat.">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/sprak.js"></script>
+</head>
+<body class="start">
+
+<!-- ---- fast rad högst upp ---- -->
+<header class="topbar" data-topbar>
+  <div class="wrap">
+    <a class="brand" href="#toppen" aria-label="Arsano, till toppen">
+      <img src="assets/img/arsano-mark.png" alt="Arsano">
+    </a>
+    <div class="sprakval" data-sprakval></div>
+  </div>
+</header>
+
+<!-- ---- logotyp och slogan ---- -->
+<section class="hero-start" id="toppen">
+  <div class="wrap hero-start__rad">
+    <h1 class="sr-only">Arsano</h1>
+    <img class="start-logo" src="assets/img/arsano-mark.png" alt="Arsano">
+    <p class="start-slogan">Tillgängligt och användarvänligt</p>
+  </div>
+</section>
+
+<!-- ---- om oss, direkt under ---- -->
+<main class="start-innehall">
+
+  <section class="section section--paper" id="om-oss">
+    <div class="wrap">
+      <div class="grid grid--2">
+        <div>
+          <p class="eyebrow">Om oss</p>
+          <h2>Vad vi gör</h2>
+        </div>
+        <div>
+          <p class="lead">ARSANO utvecklar och tillverkar materiel för utbildning med tyngdpunkt 
+            på skjututbildning mot luftburna mål. Vi erbjuder olika produkter och tjänster inom området.  
+            Så många som möjligt ska kunna öva mot drönare kostnadseffektivt, realistiskt och hållbart. </p>
+          <p>Tveka inte att kontakta oss!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---- produkter, byggs från assets/js/produkter.js ---- -->
+  <section class="section" id="produkter">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="eyebrow">Produkter</p>
+        <h2>Våra system</h2>
+      </div>
+      <div class="cards" data-produktkort></div>
+    </div>
+  </section>
+
+
+  <!-- ---- tjänster ---- -->
+  <section class="section section--tjanster" id="tjanster">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="eyebrow">Tjänster</p>
+        <p class="lead">Vi erbjuder, förutom våra mål, även utbildning och rådgivning gällande våra produkter.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="#toppen" style="margin-bottom:1rem" aria-label="Arsano, till toppen">
+          <img src="assets/img/arsano-mark.png" alt="Arsano">
+        </a>
+        <p class="small" style="color:#9AA0A6;max-width:34ch">
+          System för försvar och utbildning. Utvecklat och tillverkat i Sverige.
+        </p>
+      </div>
+      <div>
+        <h4></h4>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <ul>
+          <li><a href="mailto:info@arsano.se" translate="no">info@arsano.se</a></li>
+          <li>Org.nr: 559600-3656</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-ar>2026</span> ARSANO AB</span>
+      <span>Uppsala, Sverige</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/produkter.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
