@@ -15,12 +15,12 @@ assets/img/             Logotyper och produktbilder
 assets/dokument/        Datablad (PDF)
 ```
 
-Webbplatsen har ljus, benvit botten med mörkt band överst. Startsidan börjar med den stora ARSANO-ordbilden
+Hela webbplatsen har svart botten. Startsidan börjar med den stora ARSANO-ordbilden
 (`assets/img/arsano-ordbild.png`). Under den kommer Om oss (Vad vi gör), därefter Produkter
 som klickbara kort, Tjänster och sist sidfoten med EU- och Sverigeflagga. Raden högst upp är
 genomskinlig och blir mörk med en liten logotyp när ordbilden rullats förbi.
 
-Färgerna för uppdateringen ligger sist i `style.css` (`--white`, `--paper`) och skriver över de
+Det mörka temat ligger sist i `style.css` (avsnittet "Mörkt tema") och skriver över de
 ljusa reglerna ovanför.
 
 Enda länken i menyn är **Produkter**, som hoppar till produktkorten på startsidan. Varje

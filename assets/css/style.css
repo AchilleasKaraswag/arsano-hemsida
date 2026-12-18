@@ -485,55 +485,87 @@ body.start{ background:var(--ink); color:#fff; }
 .sprak-vantar body{ visibility:hidden; }
 
 /* ==========================================================================
-   Uppdatering december 2026 — samma ljusa tema som tidigare, men med en
-   mjukare benvit i stället för rent vitt. Stor ARSANO-ordbild i det mörka
-   bandet överst, produktbilder på mörk botten, film på produktsidan.
+   Mörkt tema (december 2026) — hela webbplatsen på svart botten,
+   stor ARSANO-ordbild överst, mörka produktkort, film på produktsidan.
+   Ligger sist i filen och skriver över de ljusa reglerna ovanför.
    ========================================================================== */
 
 :root{
-  --white:#FAF8F4;          /* mjuk benvit i stället för #FFFFFF */
-  --paper:#F1EEE8;
-  --line:#E0DBD2;
+  --svart:#000;
+  --yta:#141516;            /* kort och rutor */
+  --yta-linje:#2A2C2F;      /* tunna linjer mot svart */
+  --text-ljus:#E9EAEB;
+  --text-dampad:#A2A7AC;
 }
+
+body, body.start{ background:var(--svart); color:#fff; }
+.lead{ color:var(--text-ljus); }
+.small{ color:var(--text-dampad); }
+.eyebrow{ color:var(--text-dampad); }
+h1,h2,h3,h4{ color:#fff; }
+
+.section--paper, .section--linje{ background:var(--svart); border-block:1px solid var(--yta-linje); }
+.start-innehall{ background:var(--svart); color:#fff; }
 
 /* ---------- toppraden: fast höjd, genomskinlig tills ordbilden passerats ---------- */
 .topbar .wrap{ min-height:var(--bar-stuck); }
+.topbar.is-stuck{ background:rgba(0,0,0,.9); }
 
-/* ---------- startsidans stora ordbild i det mörka bandet ---------- */
+/* ---------- startsidans stora ordbild ---------- */
 .hero-start{ height:auto; display:block; }
 .hero-start__rad{
   display:flex; justify-content:center; align-items:center;
-  padding:calc(var(--bar-stuck) + clamp(1.5rem,5vh,3.5rem)) clamp(1.1rem,4vw,2rem) clamp(2rem,6vh,4rem);
+  padding:calc(var(--bar-stuck) + clamp(2.5rem,8vh,6rem)) clamp(1.1rem,4vw,2rem) clamp(1rem,3vh,2rem);
 }
 .start-ordbild{
-  width:min(640px, 80vw); height:auto;
+  width:min(760px, 82vw); height:auto;
   animation:stigUpp .8s cubic-bezier(.2,.7,.3,1) both;
 }
 @media (prefers-reduced-motion:reduce){ .start-ordbild{ animation:none; } }
 
-.section--omoss{ background:var(--white); border-bottom:1px solid var(--line); }
-.section--linje{ border-top:1px solid var(--line); }
-.section--tjanster{ background:var(--white); border-top:1px solid var(--line); }
+/* Om oss direkt under ordbilden, utan skiljelinje */
+.section--omoss{ padding-top:clamp(1.5rem,4vw,3rem); }
 
-/* ---------- produktkort: bilden ligger på mörk botten ---------- */
+/* ---------- produktkort ---------- */
+.card, #produkter .card{ background:var(--yta); border-color:var(--yta-linje); }
+a.card:hover{ border-color:#4A4E52; box-shadow:0 14px 34px rgba(0,0,0,.6); }
 #produkter a.card .card__media, .card__media{ background:#000; padding:0; }
-a.card:hover{ border-color:#C9C3B8; }
+.card p{ color:var(--text-dampad); }
+.card__kicker{ color:var(--text-dampad); }
+#produkter a.card .card__foot{ color:#fff; }
+.badge{ border-color:var(--yta-linje); color:var(--text-dampad); }
+.badge--live{ border-color:#fff; color:#fff; }
+.card--kommande{ background:transparent; border-color:var(--yta-linje); }
+
+/* ---------- tjänster ---------- */
+.section--tjanster{ background:var(--svart); border-top:1px solid var(--yta-linje); }
+.section--tjanster .lead{ color:var(--text-ljus); }
 
 /* ---------- produktsidan ---------- */
+.site-header{ background:var(--svart); border-bottom-color:var(--yta-linje); }
 .product-top{ padding-top:clamp(2.4rem,6vw,4.5rem); }
 .product-hero{ align-items:start; }
 .product-titel{ margin:0 0 1.4rem; }
 .product-logo{ width:min(340px,80%); max-width:none; height:auto; margin:0; }
 .product-spec{ margin-top:2.2rem; }
-.product-hero__media{ background:#000; border:1px solid var(--line); padding:0; }
+.product-hero__media{ background:#000; border:1px solid var(--yta-linje); padding:0; }
 .product-hero__media img, .product-hero__media video{ display:block; width:100%; height:auto; }
 .product-hero__media--film{ aspect-ratio:16/9; }
 .product-hero__media--film video{ height:100%; object-fit:cover; background:#000; }
 @media (min-width:861px){ .product-hero__media{ position:sticky; top:96px; } }
 @media (max-width:860px){ .product-hero__media{ order:-1; } }
-.gallery img{ background:#000; }
+
+.spec td{ border-bottom-color:var(--yta-linje); }
+.spec tr:first-child td{ border-top-color:#fff; }
+.spec td:first-child{ color:var(--text-dampad); }
+.taglist li{ color:var(--text-dampad); border-bottom-color:var(--yta-linje); }
+.download{ background:var(--yta); border-color:var(--yta-linje); }
+.download__meta{ color:var(--text-dampad); }
+.btn{ background:#fff; color:#000; border-color:#fff; }
+.btn:hover{ background:transparent; color:#fff; }
 
 /* ---------- sidfot: EU- och Sverigeflagga ---------- */
+.site-footer{ background:#111214; border-top-color:var(--yta-linje); }
 .footer-ursprung{ display:flex; flex-direction:column; align-items:center; text-align:center; gap:.8rem; }
 .footer-flaggor{ display:flex; gap:1.2rem; align-items:center; }
 .footer-flaggor img{ width:72px; height:auto; aspect-ratio:3/2; object-fit:cover; }

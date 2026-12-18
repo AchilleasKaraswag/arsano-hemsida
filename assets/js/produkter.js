@@ -36,7 +36,7 @@ const PRODUKTER = [
     status: "tillganglig",
     accent: "#E9530A",
     publik: true,
-    logotyp: "assets/img/xmarkr-logo-ljus.png",
+    logotyp: "assets/img/xmarkr-logo-mork.png",
     bild: "assets/img/xmarkr-hero.png",
     kortbild: "assets/img/xmarkr-kort.png",
     film: "assets/video/xmarkr-film.mp4",
@@ -65,10 +65,6 @@ const PRODUKTER = [
       ["Linmaterial", "Dyneema® / PP"],
       ["Drifttemperatur", "−30 till +55 °C"]
     ],
-
-    galleri: [
-      { bild: "assets/img/xmarkr-funktion-mork.png", text: "01 Träff · 02 Frigöring · 03 Indikation" }
-    ],
     
   },
 
@@ -79,7 +75,7 @@ const PRODUKTER = [
     status: "utveckling",
     accent: "#9AA0A6",
     publik: true,
-    logotyp: "assets/img/smarkr-logo-ljus.png",
+    logotyp: "assets/img/smarkr-logo.png",
     bild: "assets/img/smarkr-kort.png",
     kort: "Mål med stabil flygbana i högre hastigheter, för automatkarbin, kulsprutor, vapenstationer eller interceptorer.",
     ingress: "SMARKR är ett mål utformat för att ha en stabil flygbana och i högre hastigheter. Målet lämpar sig väl att verka med automatkarbin, kulsprutor, vapenstationer eller interceptorer. Målet är biologiskt nedbrytbart och ger indikation av träff genom ett högkontrastpulver."
