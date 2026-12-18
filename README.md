@@ -15,16 +15,20 @@ assets/img/             Logotyper och produktbilder
 assets/dokument/        Datablad (PDF)
 ```
 
-Startsidan börjar med ett mörkt band med logotypen och sloganen. Bandet är 1/6 av
-skärmhöjden (variabeln `--hero-h` i `style.css`). Under bandet kommer Om oss (Vad vi gör),
-därefter Produkter som klickbara kort och sist Kontakt. Raden högst upp krymper i takt med
-bandet när man rullar och blir mörk med en liten logotyp när bandet passerats.
+Webbplatsen har ljus, benvit botten med mörkt band överst. Startsidan börjar med den stora ARSANO-ordbilden
+(`assets/img/arsano-ordbild.png`). Under den kommer Om oss (Vad vi gör), därefter Produkter
+som klickbara kort, Tjänster och sist sidfoten med EU- och Sverigeflagga. Raden högst upp är
+genomskinlig och blir mörk med en liten logotyp när ordbilden rullats förbi.
+
+Färgerna för uppdateringen ligger sist i `style.css` (`--white`, `--paper`) och skriver över de
+ljusa reglerna ovanför.
 
 Enda länken i menyn är **Produkter**, som hoppar till produktkorten på startsidan. Varje
 kort leder till en egen produktsida, och därifrån tar man sig tillbaka genom att klicka på
 logotypen eller på Produkter.
 
-**Sloganen** står i `index.html` (klassen `start-slogan`).
+Sloganen "Tillgängligt och användarvänligt" visas inte längre. Vill du ha tillbaka den,
+lägg `<p class="start-slogan">…</p>` efter ordbilden i `index.html`.
 
 ## Språk (svenska, engelska, ukrainska)
 
@@ -65,13 +69,17 @@ Viktiga fält:
 | `status` | `"tillganglig"`, `"utveckling"` eller `"kommande"` |
 | `accent` | Produktens färg, syns som en tunn rad överst på produktkortet |
 | `spec` | Lista med `["Etikett", "Värde"]` som blir tabellen Teknisk data |
+| `kortbild` | Bild på produktkortet på startsidan. Utelämnas den används `bild` |
+| `film` | Film (mp4) som spelas tyst på repeat på produktsidan i stället för bilden. `filmbild` är stillbilden som visas innan filmen laddat. Filmen ska helst sakna ljudspår |
 | `datablad` | Sökväg till PDF. Utelämna fältet om datablad saknas |
 | `miljodatablad` | Sökväg till miljödatablad i PDF. Ger en andra nedladdningsknapp under databladet. Utelämna fältet om det saknas |
 
 Produkter som inte är annonserade lämnar du kvar som `publik: false`. De syns då bara som
 ett gråat kort bland produkterna, vilket signalerar att portföljen växer utan att avslöja något.
 
-Bilder lägger du i `assets/img/` och datablad i `assets/dokument/`.
+Bilder lägger du i `assets/img/`, filmer i `assets/video/` och datablad i `assets/dokument/`.
+
+Teknisk data, logotyp och text visas till vänster på produktsidan, film eller bild till höger.
 
 ## Innan publicering
 

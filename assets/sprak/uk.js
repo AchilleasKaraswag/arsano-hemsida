@@ -80,5 +80,18 @@ ArsanoSprak.lagg("uk", {
   "Linmaterial": "Матеріал троса",
   "Dyneema® / PP": "Dyneema® / PP",
   "Drifttemperatur": "Робоча температура",
-  "−30 till +55 °C": "від −30 до +55 °C"
+  "−30 till +55 °C": "від −30 до +55 °C",
+  "Tillverkat i Sverige med komponenter från Sverige och Europa.": "Виготовлено у Швеції з компонентів зі Швеції та Європи.",
+  "EU:s flagga": "Прапор ЄС",
+  "Sveriges flagga": "Прапор Швеції",
+  "Monteras på sekunder i fält utan specialverktyg.": "Збирається за лічені секунди в польових умовах без спеціальних інструментів.",
+  "Tål upprepade träffar": "Витримує повторні влучання",
+  "Tål omkring 15–20 träffar beroende på avstånd.": "Витримує близько 15–20 влучань залежно від дистанції.",
+  "Smarkr": "Smarkr",
+  "Mål för högre hastigheter": "Ціль для вищих швидкостей",
+  "Mål med stabil flygbana i högre hastigheter, för automatkarbin, kulsprutor, vapenstationer eller interceptorer.": "Ціль зі стабільною траєкторією польоту на вищих швидкостях — для автоматів, кулеметів, бойових модулів або перехоплювачів.",
+  "SMARKR är ett mål utformat för att ha en stabil flygbana och i högre hastigheter. Målet lämpar sig väl att verka med automatkarbin, kulsprutor, vapenstationer eller interceptorer. Målet är biologiskt nedbrytbart och ger indikation av träff genom ett högkontrastpulver.": "SMARKR — це ціль, розроблена для стабільної траєкторії польоту на вищих швидкостях. Вона добре підходить для ураження з автоматів, кулеметів, бойових модулів або перехоплювачів. Ціль біорозкладна і показує влучання за допомогою висококонтрастного порошку.",
+  "Produkt / Under utveckling": "Продукт / У розробці",
+  "Film: Xmarkr": "Відео: Xmarkr",
+  "Vi erbjuder, förutom våra mål, även utbildning och rådgivning gällande våra produkter.": "Окрім наших цілей, ми також пропонуємо навчання та консультації щодо нашої продукції."
 })

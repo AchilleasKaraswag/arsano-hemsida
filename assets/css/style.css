@@ -483,3 +483,59 @@ body.start{ background:var(--ink); color:#fff; }
 
 /* döljer sidan en kort stund medan översättningen laddas, så att svenskan inte blinkar förbi */
 .sprak-vantar body{ visibility:hidden; }
+
+/* ==========================================================================
+   Uppdatering december 2026 — samma ljusa tema som tidigare, men med en
+   mjukare benvit i stället för rent vitt. Stor ARSANO-ordbild i det mörka
+   bandet överst, produktbilder på mörk botten, film på produktsidan.
+   ========================================================================== */
+
+:root{
+  --white:#FAF8F4;          /* mjuk benvit i stället för #FFFFFF */
+  --paper:#F1EEE8;
+  --line:#E0DBD2;
+}
+
+/* ---------- toppraden: fast höjd, genomskinlig tills ordbilden passerats ---------- */
+.topbar .wrap{ min-height:var(--bar-stuck); }
+
+/* ---------- startsidans stora ordbild i det mörka bandet ---------- */
+.hero-start{ height:auto; display:block; }
+.hero-start__rad{
+  display:flex; justify-content:center; align-items:center;
+  padding:calc(var(--bar-stuck) + clamp(1.5rem,5vh,3.5rem)) clamp(1.1rem,4vw,2rem) clamp(2rem,6vh,4rem);
+}
+.start-ordbild{
+  width:min(640px, 80vw); height:auto;
+  animation:stigUpp .8s cubic-bezier(.2,.7,.3,1) both;
+}
+@media (prefers-reduced-motion:reduce){ .start-ordbild{ animation:none; } }
+
+.section--omoss{ background:var(--white); border-bottom:1px solid var(--line); }
+.section--linje{ border-top:1px solid var(--line); }
+.section--tjanster{ background:var(--white); border-top:1px solid var(--line); }
+
+/* ---------- produktkort: bilden ligger på mörk botten ---------- */
+#produkter a.card .card__media, .card__media{ background:#000; padding:0; }
+a.card:hover{ border-color:#C9C3B8; }
+
+/* ---------- produktsidan ---------- */
+.product-top{ padding-top:clamp(2.4rem,6vw,4.5rem); }
+.product-hero{ align-items:start; }
+.product-titel{ margin:0 0 1.4rem; }
+.product-logo{ width:min(340px,80%); max-width:none; height:auto; margin:0; }
+.product-spec{ margin-top:2.2rem; }
+.product-hero__media{ background:#000; border:1px solid var(--line); padding:0; }
+.product-hero__media img, .product-hero__media video{ display:block; width:100%; height:auto; }
+.product-hero__media--film{ aspect-ratio:16/9; }
+.product-hero__media--film video{ height:100%; object-fit:cover; background:#000; }
+@media (min-width:861px){ .product-hero__media{ position:sticky; top:96px; } }
+@media (max-width:860px){ .product-hero__media{ order:-1; } }
+.gallery img{ background:#000; }
+
+/* ---------- sidfot: EU- och Sverigeflagga ---------- */
+.footer-ursprung{ display:flex; flex-direction:column; align-items:center; text-align:center; gap:.8rem; }
+.footer-flaggor{ display:flex; gap:1.2rem; align-items:center; }
+.footer-flaggor img{ width:72px; height:auto; aspect-ratio:3/2; object-fit:cover; }
+.footer-ursprung .small{ max-width:28ch; margin:0; color:#9AA0A6; }
+@media (max-width:760px){ .footer-ursprung{ align-items:flex-start; text-align:left; } }

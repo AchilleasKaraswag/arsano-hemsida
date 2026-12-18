@@ -28,8 +28,8 @@
       return `<a class="card" href="produkt.html?p=${encodeURIComponent(p.id)}">
                 <div class="card__accent" style="background:${esc(p.accent || "#0F1113")}"></div>
                 <div class="card__media">
-                  ${p.bild
-                    ? `<img src="${esc(p.bild)}" alt="${esc(p.namn)}" loading="lazy">`
+                  ${(p.kortbild || p.bild)
+                    ? `<img src="${esc(p.kortbild || p.bild)}" alt="${esc(p.namn)}" loading="lazy">`
                     : `<span class="card__media--empty">Bild saknas</span>`}
                 </div>
                 <div class="card__body">
@@ -96,20 +96,27 @@
                <ul class="taglist">${poster.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`
           : "";
 
-      sida.innerHTML = `
-        <section class="pagehead">
-          <div class="wrap">
-            <p class="eyebrow">Produkt${p.status && typeof STATUSTEXT !== "undefined" ? " / " + esc(STATUSTEXT[p.status]) : ""}</p>
-            <h1>${esc(p.namn)}</h1>
-            <p>${esc(p.kicker || "")}</p>
-          </div>
-        </section>
+      const media = p.film
+        ? `<div class="product-hero__media product-hero__media--film">
+             <video src="${esc(p.film)}"${p.filmbild ? ` poster="${esc(p.filmbild)}"` : ""}
+                    autoplay muted loop playsinline preload="auto"
+                    aria-label="Film: ${esc(p.namn)}"></video>
+           </div>`
+        : p.bild
+          ? `<div class="product-hero__media"><img src="${esc(p.bild)}" alt="${esc(p.namn)}"></div>`
+          : "";
 
-        <section class="section">
+      sida.innerHTML = `
+        <section class="section product-top">
           <div class="wrap">
             <div class="product-hero">
               <div>
-                ${p.logotyp ? `<img class="product-logo" src="${esc(p.logotyp)}" alt="${esc(p.namn)}">` : ""}
+                <p class="eyebrow">Produkt${p.status && typeof STATUSTEXT !== "undefined" ? " / " + esc(STATUSTEXT[p.status]) : ""}</p>
+                <h1 class="product-titel">
+                  ${p.logotyp
+                    ? `<img class="product-logo" src="${esc(p.logotyp)}" alt="${esc(p.namn)}">`
+                    : esc(p.namn)}
+                </h1>
                 <p class="lead">${esc(p.ingress || p.kort || "")}</p>
                 ${p.datablad ? `
                 <div class="download" style="margin-top:1.8rem">
@@ -131,8 +138,13 @@
                     Ladda ner <span class="btn__arrow">&darr;</span>
                   </a>
                 </div>` : ""}
+                ${spec ? `
+                <div class="product-spec">
+                  <p class="eyebrow">Teknisk data</p>
+                  <table class="spec"><tbody>${spec}</tbody></table>
+                </div>` : ""}
               </div>
-              ${p.bild ? `<div class="product-hero__media"><img src="${esc(p.bild)}" alt="${esc(p.namn)}"></div>` : ""}
+              ${media}
             </div>
           </div>
         </section>
@@ -149,7 +161,7 @@
         </section>` : ""}
 
         ${galleri ? `
-        <section class="section">
+        <section class="section section--linje">
           <div class="wrap">
             <div class="section__head">
               <p class="eyebrow">Funktion</p>
@@ -159,34 +171,26 @@
           </div>
         </section>` : ""}
 
-        ${spec ? `
-        <section class="section section--paper">
+        ${(p.anvandning || p.avsedd) ? `
+        <section class="section">
           <div class="wrap">
             <div class="grid grid--2">
-              <div>
-                <p class="eyebrow">Teknisk data</p>
-                <table class="spec"><tbody>${spec}</tbody></table>
-              </div>
-              <div class="grid" style="gap:2rem; align-content:start">
-                ${lista("Användningsområden", p.anvandning)}
-                ${lista("Avsedd för", p.avsedd)}
-              </div>
+              ${lista("Användningsområden", p.anvandning)}
+              ${lista("Avsedd för", p.avsedd)}
             </div>
           </div>
         </section>` : ""}`;
     }
   }
 
-  /* ---------- toppraden krymper med bandet och blir mörk när det passerats ---------- */
+  /* ---------- toppraden blir mörk med liten logotyp när ordbilden passerats ---------- */
   const topbar = document.querySelector("[data-topbar]");
   const hjalte = document.querySelector(".hero-start");
   if (topbar && hjalte) {
-    const STUCK = 60;                               // samma som --bar-stuck i style.css
     let vantar = false;
     const uppdatera = function () {
       const kvar = hjalte.offsetHeight - window.scrollY;
-      topbar.style.setProperty("--bar-h", Math.max(kvar, STUCK) + "px");
-      topbar.classList.toggle("is-stuck", kvar <= STUCK);
+      topbar.classList.toggle("is-stuck", kvar <= topbar.offsetHeight);
       vantar = false;
     };
     window.addEventListener("scroll", function () {
@@ -195,6 +199,15 @@
     window.addEventListener("resize", uppdatera);
     uppdatera();
   }
+
+  /* ---------- filmer: spela på repeat, men respektera "minska rörelse" ---------- */
+  document.querySelectorAll("video[loop]").forEach(function (v) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      v.removeAttribute("autoplay"); v.pause(); v.controls = true; return;
+    }
+    v.muted = true;
+    const p = v.play(); if (p && p.catch) p.catch(function () { v.controls = true; });
+  });
 
   /* ---------- årtal i sidfoten ---------- */
   document.querySelectorAll("[data-ar]").forEach(function (el) {
