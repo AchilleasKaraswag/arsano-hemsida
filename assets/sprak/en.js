@@ -76,7 +76,7 @@ ArsanoSprak.lagg("en", {
   "Höljesmaterial": "Housing material",
   "Miljöplast": "Eco-friendly plastic",
   "Markeringsmedium": "Marking medium",
-  "Högkontrastpulver (vitt)": "High-contrast powder (white)",
+  "Högkontrastpulver": "High-contrast powder",
   "Linmaterial": "Line material",
   "Dyneema® / PP": "Dyneema® / PP",
   "Drifttemperatur": "Operating temperature",

@@ -76,7 +76,7 @@ ArsanoSprak.lagg("uk", {
   "Höljesmaterial": "Матеріал корпусу",
   "Miljöplast": "Екологічний пластик",
   "Markeringsmedium": "Маркувальна речовина",
-  "Högkontrastpulver (vitt)": "Висококонтрастний порошок (білий)",
+  "Högkontrastpulver": "Висококонтрастний порошок",
   "Linmaterial": "Матеріал троса",
   "Dyneema® / PP": "Dyneema® / PP",
   "Drifttemperatur": "Робоча температура",

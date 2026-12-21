@@ -61,7 +61,7 @@ const PRODUKTER = [
       ["Motviktens storlek", "Ø 33 x 60 mm"],
       ["Linlängd", "7.5 m (15m med motvikt)"],
       ["Höljesmaterial", "Miljöplast"],
-      ["Markeringsmedium", "Högkontrastpulver (vitt)"],
+      ["Markeringsmedium", "Högkontrastpulver"],
       ["Linmaterial", "Dyneema® / PP"],
       ["Drifttemperatur", "−30 till +55 °C"]
     ],
